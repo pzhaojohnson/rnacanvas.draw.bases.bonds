@@ -1,8 +1,10 @@
 import * as SVG from '@svgdotjs/svg.js';
 
+import type { Drawing } from './Drawing';
+
 import type { Nucleobase } from './Nucleobase';
 
-import type { Drawing } from './Drawing';
+import { Line } from '@rnacanvas/draw.svg';
 
 import { assignUUID } from '@rnacanvas/draw.svg';
 
@@ -238,6 +240,14 @@ export class StraightBond<B extends Nucleobase> {
    */
   atLength(length: number) {
     return this.getPointAtLength(length);
+  }
+
+  /**
+   * Returns the closest point along the length of the straight bond to the specified point
+   * (as well as the length that the closest point is at).
+   */
+  closestPoint(p: Point): Point & { length: number } {
+    return (new Line(this.domNode)).closestPoint(p);
   }
 
   /**

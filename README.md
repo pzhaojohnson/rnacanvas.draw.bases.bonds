@@ -99,6 +99,38 @@ returns the starting point of a straight bond (i.e., point 1).
 For lengths greater than the length of a straight bond,
 returns the end point of the straight bond (i.e., point 2).
 
+### `closestPoint()`
+
+Returns the closest point along the length of a straight bond to the specified point
+(as well as the length along the straight bond that the closest point is at).
+
+```javascript
+// an RNAcanvas drawing
+var drawing = new Drawing();
+
+var base1 = drawing.addBase('A');
+var base2 = drawing.addBase('U');
+
+base1.centerX = 0;
+base1.centerY = 0;
+
+base2.centerX = 100;
+base2.centerY = 0;
+
+var sb = StraightBond.between(base1, base2);
+
+sb.basePadding1 = 0;
+sb.basePadding2 = 0;
+
+var p = sb.closestPoint({ x: 40, y: 25 });
+
+p.x; // 40
+p.y; // 0
+
+// the length along the straight bond that the closest point is at
+p.length; // 40
+```
+
 ### `readonly direction`
 
 The direction angle from point 1 to point 2 of a straight bond (in radians).

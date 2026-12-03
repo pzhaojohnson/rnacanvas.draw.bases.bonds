@@ -392,6 +392,34 @@ describe('StraightBond class', () => {
     expect(sb.atLength(1000).direction).toBeCloseTo(direction);
 });
 
+  test('`closestPoint()`', () => {
+    var line = createSVGLineElement();
+
+    line.x1 = { baseVal: { value: 0 } };
+    line.y1 = { baseVal: { value: 0 } };
+
+    line.x2 = { baseVal: { value: 10 } };
+    line.y2 = { baseVal: { value: 0 } };
+
+    line.getTotalLength = () => 10;
+
+    var sb = new StraightBond(line, new NucleobaseMock(), new NucleobaseMock());
+
+    // a point off to the side of the middle of the straight bond
+    var p = sb.closestPoint({ x: 4, y: 7 });
+
+    expect(p.x).toBeCloseTo(4);
+    expect(p.y).toBeCloseTo(0);
+    expect(p.length).toBeCloseTo(4);
+
+    // a point past the end of the straight bond
+    p = sb.closestPoint({ x: 25, y: -3 });
+
+    expect(p.x).toBeCloseTo(10);
+    expect(p.y).toBeCloseTo(0);
+    expect(p.length).toBeCloseTo(10);
+  });
+
   describe('point1 getter', () => {
     it('returns point 1', () => {
       let line = createSVGLineElement();
